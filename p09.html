@@ -17,7 +17,7 @@
 <fieldset class="toggles"><legend>Sumber bukti yang boleh digunakan</legend><label class="pick"><input type="checkbox" id="useHr" checked> Catatan HR</label><label class="pick"><input type="checkbox" id="useTicket" checked> Tiket</label><label class="pick"><input type="checkbox" id="useIam" checked> Log IAM</label></fieldset><p class="muted">IAM adalah sistem pengelolaan identitas dan akses. Ringkasan cakupan memakai seluruh 7 catatan sesuai ambang dan sumber yang dipilih; filter hanya menyaring daftar.</p><button id="reset" class="btn ghost" type="button">Atur ulang simulasi</button></section>
 <section class="paper" aria-labelledby="findings"><h3 id="findings">Jejak bukti dan simpulan</h3><div id="active"></div><div class="trend"><h3>Ringkasan seluruh catatan</h3><div id="bars" class="bars" aria-live="polite"></div></div></section></div>
 <section id="memo" class="paper memo"><div class="eyebrow">02 · Kesimpulan kerja</div><h2>Memo audit</h2><p class="muted">Memo dibentuk dari catatan aktif dan bukti yang Anda pilih. Salin atau unduh untuk dibahas. Tidak ada data yang dikirim.</p><div class="user-actions"><button id="copy" class="btn" type="button">Salin memo</button><button id="download" class="btn ghost" type="button">Unduh .txt</button></div><div id="feedback" class="tapmsg" role="status" aria-live="polite"></div><pre id="memoText"></pre></section>
-</main><footer>SFT 401 · Audit Sistem Informasi · Model pembelajaran mandiri. Tidak memakai akun, pelacak, penyimpanan pribadi, atau operasi terhadap sistem nyata.</footer>
+</main><footer>SFT 401 · Audit Sistem Informasi · Model pembelajaran mandiri. Simulasi tidak menguji sistem nyata. Komentar yang dikirim bersifat publik dan tidak memerlukan akun.</footer>
 <script>
 'use strict';
 const DATA=[
@@ -76,4 +76,4 @@ $('reset').addEventListener('click',()=>{$('threshold').value='24';$('filter').v
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('memoText').textContent);$('feedback').textContent='Memo disalin.';}catch{const r=document.createRange();r.selectNodeContents($('memoText'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('feedback').textContent='Teks dipilih. Gunakan perintah salin perangkat Anda.';}});
 $('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([$('memoText').textContent],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='SFT401-memo-'+chosen+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);$('feedback').textContent='Unduhan memo dimulai.';});
 render();
-</script></body></html>
+</script><script defer src="ulasan.js?v=1" data-course="SFT401"></script></body></html>
