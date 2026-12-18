@@ -77,5 +77,5 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 $('download').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([$('memoText').textContent],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='SFT401-memo-'+chosen+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);$('feedback').textContent='Unduhan memo dimulai.';});
 render();
 </script><script defer src="ulasan.js?v=1" data-course="SFT401"></script>
-<script defer src="belajar.js?v=2610-1"></script>
+<script defer src="belajar.js?v=2610-3"></script>
 </body></html>
