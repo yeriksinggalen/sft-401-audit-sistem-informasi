@@ -1,4 +1,10 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SFT 401 · Laboratorium Audit</title><link rel="stylesheet" href="shared.css"></head><body>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SFT 401 · Laboratorium Audit</title><link rel="stylesheet" href="shared.css"><style>
+.moduleWork>*,.moduleHead>*,.interactive,.interactive>div{min-width:0}
+.interactive select{max-width:100%;min-width:0;text-overflow:ellipsis}
+.interactive .pilihan{display:block;font-size:.9rem;line-height:1.5;margin-top:6px;color:#52504a;overflow-wrap:anywhere}
+.moduleWork .tabWrap{max-width:100%;overflow-x:auto}
+@media(max-width:790px){.moduleWork,.moduleHead{grid-template-columns:minmax(0,1fr)}.moduleHead{padding-top:8px}}
+</style></head><body>
 <a class="skip" href="#kontrol">Langsung ke kontrol simulasi</a><header><div class="brand">SFT 401 <span>· AUDIT SISTEM INFORMASI</span></div><nav class="nav" aria-label="Navigasi"><a href="hub.html#daftar">Semua pertemuan</a><a href="#kontrol">Coba simulasi</a></nav></header>
 <main><nav class="moduleNav" aria-label="Jalur pertemuan"><a href="hub.html#daftar">← Semua pertemuan</a></nav><section id="loading" class="paper center" role="status">Memuat simulasi…</section>
 <div id="module" class="hidden">
@@ -10,4 +16,28 @@
 <footer class="modFooter"><span>SFT 401 · Model pembelajaran, bukan hasil audit aktual atau penilaian.</span><a href="hub.html#daftar">Semua pertemuan</a></footer>
 <script type="module" src="renderer.js"></script><script defer src="ulasan.js?v=2610-4" data-course="SFT401"></script>
 <script defer src="belajar.js?v=2610-5"></script>
-</body></html>
+<script>
+(() => {
+  const form=document.getElementById('form');
+  if(!form)return;
+  // Tampilkan pilihan lengkap bila label panjang melebihi lebar kontrol.
+  const resize=new ResizeObserver(items=>items.forEach(({target})=>describe(target)));
+  const ruler=document.createElement('canvas').getContext('2d');
+  function describe(select){
+    const text=select.selectedOptions[0]?.textContent||'';
+    ruler.font=getComputedStyle(select).font;
+    const note=select.parentElement.querySelector('.pilihan');
+    if(!note)return;
+    note.textContent=ruler.measureText(text).width>select.clientWidth-48?text:'';
+    note.style.display=note.textContent?'block':'none';
+  }
+  function attach(){
+    for(const select of form.querySelectorAll('select')){
+      if(select.parentElement.querySelector('.pilihan'))continue;
+      const note=document.createElement('span');note.className='pilihan';note.setAttribute('aria-hidden','true');
+      select.after(note);select.addEventListener('change',()=>describe(select));resize.observe(select);
+    }
+  }
+  new MutationObserver(attach).observe(form,{childList:true});attach();
+})();
+</script></body></html>
